@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPA Calculator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root{
+    --bg: #16241C;
+    --card: #1E3327;
+    --line: #33493B;
+    --chalk: #F2EEE3;
+    --chalk-dim: #9FB0A4;
+    --yellow: #E8C468;
+    --coral: #E2725B;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background: var(--bg);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    color: var(--chalk);
+    font-family: 'Inter', sans-serif;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 48px 20px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width: 680px;
+  }
+
+  .heading{
+    margin: 0 0 6px 0;
+    font-family: 'Kalam', cursive;
+    font-weight:700;
+    font-size: 40px;
+    color: var(--chalk);
+    letter-spacing: 0.5px;
+  }
+
+  .underline{
+    display:block;
+    width: 220px;
+    height: 14px;
+    margin-bottom: 22px;
+  }
+
+  .sub{
+    color: var(--chalk-dim);
+    font-size: 14px;
+    margin-bottom: 32px;
+    max-width: 480px;
+    line-height:1.6;
+  }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .table-head{
+    display:grid;
+    grid-template-columns: 1fr 84px 108px 32px;
+    gap: 10px;
+    padding: 0 4px 10px 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--chalk-dim);
+    border-bottom: 1px dashed var(--line);
+    margin-bottom: 10px;
+  }
+
+  .row{
+    display:grid;
+    grid-template-columns: 1fr 84px 108px 32px;
+    gap: 10px;
+    align-items:center;
+    padding: 7px 4px;
+  }
+
+  input[type="text"], input[type="number"], select{
+    width:100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    color: var(--chalk);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 8px 4px;
+    border-radius: 0;
+    outline:none;
+    transition: border-color .15s ease;
+  }
+
+  input[type="text"]{
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+
+  input[type="text"]:focus, input[type="number"]:focus, select:focus{
+    border-color: var(--yellow);
+  }
+
+  input::placeholder{
+    color: #5C6E63;
+    font-family: 'Inter', sans-serif;
+  }
+
+  select{
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1L5 5L9 1' stroke='%239FB0A4' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 18px;
+  }
+
+  select option{
+    background: var(--card);
+    color: var(--chalk);
+  }
+
+  input[type="number"]{
+    text-align:center;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+  }
+  input[type="number"]{
+    -moz-appearance: textfield;
+  }
+
+  .remove-btn{
+    background:none;
+    border:none;
+    color: var(--chalk-dim);
+    font-size: 18px;
+    line-height:1;
+    cursor:pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: color .15s ease, background .15s ease;
+  }
+  .remove-btn:hover{
+    color: var(--coral);
+    background: rgba(226,114,91,0.1);
+  }
+
+  .add-row{
+    margin-top: 8px;
+    width:100%;
+    background: transparent;
+    border: 1px dashed var(--line);
+    color: var(--chalk-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    cursor:pointer;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .add-row:hover{
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  .footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .credits-summary{
+    font-size: 13px;
+    color: var(--chalk-dim);
+    line-height:1.9;
+  }
+  .credits-summary span{
+    color: var(--chalk);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .gpa-badge{
+    position:relative;
+    width: 118px;
+    height: 118px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .gpa-badge svg{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+  }
+  .gpa-number{
+    position:relative;
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--yellow);
+  }
+  .gpa-label{
+    position:absolute;
+    bottom: -22px;
+    width:100%;
+    text-align:center;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--chalk-dim);
+  }
+
+  .scale-note{
+    margin-top: 34px;
+    font-size: 12px;
+    color: #5C6E63;
+    text-align:center;
+  }
+
+  @media (max-width: 560px){
+    .heading{ font-size: 30px; }
+    .table-head{ display:none; }
+    .row{
+      grid-template-columns: 1fr 32px;
+      grid-template-areas:
+        "name remove"
+        "credits grade";
+      row-gap: 6px;
+      padding: 14px 4px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .row input[type="text"]{ grid-area: name; }
+    .row .remove-btn{ grid-area: remove; }
+    .row input[type="number"]{ grid-area: credits; }
+    .row select{ grid-area: grade; }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+    }
+    .row .mobile-pair{
+      grid-column: 1 / -1;
+      display:flex;
+      gap: 10px;
+    }
+    .footer{ flex-direction: column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="heading">GPA Calculator</h1>
+  <svg class="underline" viewBox="0 0 220 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 8C40 3 80 12 118 6C156 0 190 10 218 5" stroke="#E8C468" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <p class="sub">Add each course with its credit hours and letter grade. Your cumulative GPA updates as you type, weighted by credits on a 10-point scale.</p>
+
+  <div class="card">
+    <div class="table-head">
+      <div>Course</div>
+      <div>Credits</div>
+      <div>Grade</div>
+      <div></div>
+    </div>
+    <div id="rows"></div>
+    <button class="add-row" id="addRow">+ Add course</button>
+
+    <div class="footer">
+      <div class="credits-summary">
+        Total credits: <span id="totalCredits">0</span><br>
+        Quality points: <span id="qualityPoints">0.00</span>
+      </div>
+      <div class="gpa-badge">
+        <svg viewBox="0 0 118 118" fill="none">
+          <path d="M59 6C90 4 112 28 113 58C114 90 90 113 58 112C27 111 5 88 6 58C7 29 30 5 59 6Z"
+                stroke="#E8C468" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="gpa-number" id="gpaValue">0.00</div>
+        <div class="gpa-label">GPA</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="scale-note">10-point scale · O = 10, A+ = 9, A = 8, B+ = 7, B = 6, C = 5, U = 0 (fail)</p>
+
+</div>
+
+<script>
+  const GRADE_POINTS = {
+    'O': 10, 'A+': 9, 'A': 8,
+    'B+': 7, 'B': 6, 'C': 5,
+    'U': 0
+  };
+  const GRADE_ORDER = Object.keys(GRADE_POINTS);
+
+  let idCounter = 0;
+  let courses = [
+    { id: idCounter++, name: '', credits: 3, grade: 'O' },
+    { id: idCounter++, name: '', credits: 3, grade: 'A+' },
+    { id: idCounter++, name: '', credits: 4, grade: 'A' }
+  ];
+
+  const rowsEl = document.getElementById('rows');
+  const totalCreditsEl = document.getElementById('totalCredits');
+  const qualityPointsEl = document.getElementById('qualityPoints');
+  const gpaValueEl = document.getElementById('gpaValue');
+
+  function gradeOptions(selected){
+    return GRADE_ORDER.map(g =>
+      `<option value="${g}" ${g === selected ? 'selected' : ''}>${g}</option>`
+    ).join('');
+  }
+
+  function render(){
+    rowsEl.innerHTML = courses.map(c => `
+      <div class="row" data-id="${c.id}">
+        <input type="text" class="name-input" placeholder="Course name" value="${c.name}">
+        <input type="number" class="credits-input" min="0" step="0.5" value="${c.credits}">
+        <select class="grade-input">${gradeOptions(c.grade)}</select>
+        <button class="remove-btn" title="Remove course">&times;</button>
+      </div>
+    `).join('');
+    calculate();
+  }
+
+  function calculate(){
+    let totalCredits = 0;
+    let qualityPoints = 0;
+    courses.forEach(c => {
+      const credits = parseFloat(c.credits) || 0;
+      const points = GRADE_POINTS[c.grade] ?? 0;
+      totalCredits += credits;
+      qualityPoints += credits * points;
+    });
+    const gpa = totalCredits > 0 ? qualityPoints / totalCredits : 0;
+    totalCreditsEl.textContent = totalCredits.toFixed(1).replace(/\.0$/, '');
+    qualityPointsEl.textContent = qualityPoints.toFixed(2);
+    gpaValueEl.textContent = gpa.toFixed(2);
+  }
+
+  rowsEl.addEventListener('input', (e) => {
+    const row = e.target.closest('.row');
+    if(!row) return;
+    const id = Number(row.dataset.id);
+    const course = courses.find(c => c.id === id);
+    if(!course) return;
+    if(e.target.classList.contains('name-input')) course.name = e.target.value;
+    if(e.target.classList.contains('credits-input')) course.credits = e.target.value;
+    if(e.target.classList.contains('grade-input')) course.grade = e.target.value;
+    calculate();
+  });
+
+  rowsEl.addEventListener('click', (e) => {
+    if(e.target.classList.contains('remove-btn')){
+      const row = e.target.closest('.row');
+      const id = Number(row.dataset.id);
+      courses = courses.filter(c => c.id !== id);
+      render();
+    }
+  });
+
+  document.getElementById('addRow').addEventListener('click', () => {
+    courses.push({ id: idCounter++, name: '', credits: 3, grade: 'A' });
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
